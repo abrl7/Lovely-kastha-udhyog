@@ -3,17 +3,8 @@
 import Image from "next/image";
 import { useInView } from "@/hooks/useInView";
 
-// ─── HOW TO ADD YOUR DAD'S REAL PHOTO ──────────────────────────────────────
-// 1. Go to cloudinary.com → Media Library → Upload
-// 2. Upload the photo (landscape or portrait, 1400px+ wide, good lighting)
-// 3. Copy the URL (click the image → "Copy URL")
-// 4. Replace the value of PHOTO_URL below with that URL
-// ───────────────────────────────────────────────────────────────────────────
 const PHOTO_URL =
-  "https://res.cloudinary.com/zzeoix4s/image/upload/v1784788322/103132522_2847059282082505_7897278179155157914_n_ly6x2l.jpg";
-
-// NOTE: The current URL is from Facebook CDN which caps at 960×720.
-// For best quality, upload the photo to Cloudinary and replace PHOTO_URL.
+  "https://res.cloudinary.com/dmhibf5rd/image/upload/v1784798054/lovely-kastha-udhog/customer-reference/dk9c8fp9r7pq1clz4pe8.jpg";
 
 export default function CraftsmanPortrait() {
   const { ref, inView } = useInView({ threshold: 0.2 });

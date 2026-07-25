@@ -17,6 +17,7 @@ const emptyForm = {
   category: "living_room",
   description: "",
   woodType: "",
+  tags: [],
   priceMin: "",
   priceMax: "",
   stockQuantity: "0",
@@ -33,6 +34,7 @@ function productToFormState(product) {
     category: product.category || "living_room",
     description: product.description || "",
     woodType: product.woodType || "",
+    tags: product.tags || [],
     priceMin: product.priceMin ? String(product.priceMin) : "",
     priceMax: product.priceMax ? String(product.priceMax) : "",
     stockQuantity: product.stockQuantity != null ? String(product.stockQuantity) : "0",
@@ -43,6 +45,7 @@ function productToFormState(product) {
 
 export default function ProductForm({ mode, product, onClose, onSaved }) {
   const [form, setForm] = useState(emptyForm);
+  const [tagInput, setTagInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false); // separate from saving — tracks image upload in progress
   const [error, setError] = useState("");
@@ -55,6 +58,7 @@ export default function ProductForm({ mode, product, onClose, onSaved }) {
     } else {
       setForm(emptyForm);
     }
+    setTagInput("");
     setError("");
   }, [mode, product?._id]);
 
@@ -64,6 +68,27 @@ export default function ProductForm({ mode, product, onClose, onSaved }) {
       ...prev,
       [id]: type === "checkbox" ? checked : value,
     }));
+  }
+
+  function commitTag() {
+    const val = tagInput.trim().replace(/,+$/, "");
+    if (val && !form.tags.includes(val)) {
+      setForm((prev) => ({ ...prev, tags: [...prev.tags, val] }));
+    }
+    setTagInput("");
+  }
+
+  function handleTagKeyDown(e) {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      commitTag();
+    } else if (e.key === "Backspace" && !tagInput && form.tags.length) {
+      setForm((prev) => ({ ...prev, tags: prev.tags.slice(0, -1) }));
+    }
+  }
+
+  function removeTag(tag) {
+    setForm((prev) => ({ ...prev, tags: prev.tags.filter((t) => t !== tag) }));
   }
 
   function removeImage(index) {
@@ -139,6 +164,16 @@ export default function ProductForm({ mode, product, onClose, onSaved }) {
     setSaving(true);
     setError("");
 
+    // Flush any tag still typed-but-not-committed in the input (handles the
+    // case where the user types a tag and immediately clicks Save without
+    // pressing Enter — onBlur fires but the state update races with submit).
+    const pendingTag = tagInput.trim().replace(/,+$/, "");
+    const allTags =
+      pendingTag && !form.tags.includes(pendingTag)
+        ? [...form.tags, pendingTag]
+        : form.tags;
+    if (pendingTag) setTagInput("");
+
     // Convert price strings back to integers (smallest currency unit).
     // Empty string → undefined so the field isn't sent at all, letting
     // Mongoose keep the existing value on edits.
@@ -148,6 +183,7 @@ export default function ProductForm({ mode, product, onClose, onSaved }) {
       category: form.category,
       description: form.description,
       woodType: form.woodType,
+      tags: allTags,
       isFeatured: form.isFeatured,
       images: form.images,
       ...(form.priceMin !== "" && { priceMin: parseInt(form.priceMin, 10) }),
@@ -282,6 +318,45 @@ export default function ProductForm({ mode, product, onClose, onSaved }) {
             className={fieldInput}
             placeholder="e.g. Sheesham, Teak, Sal"
           />
+        </div>
+
+        {/* Tags */}
+        <div>
+          <p className={fieldLabel}>Tags</p>
+          {form.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-2">
+              {form.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="flex items-center gap-1 text-xs bg-cream text-charcoal/80 px-2 py-0.5 rounded-sm border border-walnut/20"
+                >
+                  {tag}
+                  <button
+                    type="button"
+                    onClick={() => removeTag(tag)}
+                    disabled={isBusy}
+                    className="text-charcoal/40 hover:text-charcoal leading-none disabled:opacity-50"
+                    aria-label={`Remove tag "${tag}"`}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+          <input
+            type="text"
+            value={tagInput}
+            onChange={(e) => setTagInput(e.target.value)}
+            onKeyDown={handleTagKeyDown}
+            onBlur={commitTag}
+            disabled={isBusy}
+            placeholder='Type a tag, press Enter or comma'
+            className={fieldInput}
+          />
+          <p className="text-[0.72rem] text-charcoal/40 mt-1">
+            e.g. sheesham · walnut finish · minimalist · dining
+          </p>
         </div>
 
         {/* Description */}

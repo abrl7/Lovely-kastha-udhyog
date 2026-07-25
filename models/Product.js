@@ -95,6 +95,11 @@ const productSchema = new mongoose.Schema(
 
     images: [productImageSchema],
 
+    tags: {
+      type: [String],
+      default: [],
+    },
+
     isFeatured: {
       type: Boolean,
       default: false,

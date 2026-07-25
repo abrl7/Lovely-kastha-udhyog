@@ -88,17 +88,34 @@ export default function AdminProductsPage() {
     }
   }
 
-  const activeProducts = products.filter((p) => p.isActive);
-  const inactiveProducts = products.filter((p) => !p.isActive);
+  const [search, setSearch] = useState("");
+
+  const searchLower = search.toLowerCase().trim();
+  const filtered = searchLower
+    ? products.filter(
+        (p) =>
+          p.name?.toLowerCase().includes(searchLower) ||
+          p.category?.toLowerCase().includes(searchLower) ||
+          p.woodType?.toLowerCase().includes(searchLower) ||
+          p.tags?.some((t) => t.toLowerCase().includes(searchLower))
+      )
+    : products;
+
+  const activeProducts = filtered.filter((p) => p.isActive);
+  const inactiveProducts = filtered.filter((p) => !p.isActive);
 
   return (
     <div>
       {/* Page header — hidden on mobile when form is open (form has its own back link + title) */}
-      <div className="flex items-center justify-between mb-6">
+      <div className={`flex items-center justify-between mb-6 ${formMode ? "hidden lg:flex" : ""}`}>
         <div>
           <h1 className="font-serif text-2xl text-walnut-deep">Products</h1>
           <p className="text-sm text-charcoal/60 mt-0.5">
-            {loading ? "Loading..." : `${activeProducts.length} active · ${inactiveProducts.length} inactive`}
+            {loading
+              ? "Loading..."
+              : searchLower
+              ? `${filtered.length} of ${products.length} products`
+              : `${activeProducts.length} active · ${inactiveProducts.length} inactive`}
           </p>
         </div>
         <button
@@ -118,6 +135,19 @@ export default function AdminProductsPage() {
       <div className={`grid grid-cols-1 gap-6 ${formMode ? "lg:grid-cols-[1fr_460px]" : ""}`}>
         {/* Product list — hidden on mobile when form is open */}
         <div className={formMode ? "hidden lg:block" : ""}>
+          {/* Search bar */}
+          {!loading && products.length > 0 && (
+            <div className="mb-4">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name, category, wood type, tag…"
+                className="w-full px-3 py-2 border-[1.5px] border-walnut/20 bg-white rounded-sm text-sm text-charcoal placeholder:text-charcoal/35 focus:outline-2 focus:outline-sienna focus:border-sienna"
+              />
+            </div>
+          )}
+
           {!loading && products.length === 0 && (
             <div className="bg-white border border-walnut/15 rounded-sm p-8 text-center">
               <p className="text-charcoal/50 text-sm mb-3">
@@ -129,6 +159,14 @@ export default function AdminProductsPage() {
               >
                 Add a product
               </button>
+            </div>
+          )}
+
+          {!loading && products.length > 0 && filtered.length === 0 && (
+            <div className="bg-white border border-walnut/15 rounded-sm p-6 text-center">
+              <p className="text-charcoal/50 text-sm">
+                No products match &ldquo;{search}&rdquo;
+              </p>
             </div>
           )}
 

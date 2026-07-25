@@ -136,6 +136,18 @@ function ProductTile({ product, onView, onOrder }) {
             {product.description}
           </p>
         )}
+        {product.tags?.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-3">
+            {product.tags.slice(0, 4).map((tag) => (
+              <span
+                key={tag}
+                className="text-[0.68rem] bg-cream text-charcoal/55 px-1.5 py-0.5 rounded-sm border border-walnut/10"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="flex items-center gap-2 justify-between">
           {price && (
             <span className="text-sm font-semibold text-walnut">{price}</span>

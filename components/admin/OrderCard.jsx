@@ -45,36 +45,39 @@ export default function OrderCard({ order, isSelected, onClick }) {
           : "border-walnut/15 hover:border-walnut/30"
       }`}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="font-semibold text-sm text-walnut-deep">
-              {order.customerName}
-            </span>
-            <span className="text-xs text-charcoal/40">{order.orderCode}</span>
-            <span
-              className={`text-[0.7rem] font-semibold px-2 py-0.5 rounded-sm border ${
-                order.orderType === "custom"
-                  ? "bg-brass/10 text-brass border-brass/30"
-                  : "bg-sienna/10 text-sienna border-sienna/30"
-              }`}
-            >
-              {order.orderType === "custom" ? "Custom" : "Ready-made"}
-            </span>
-          </div>
-          <p className="text-xs text-charcoal/70 truncate">{preview}</p>
-          <p className="text-xs text-charcoal/40 mt-1">
-            {order.customerPhone} · {date}
-          </p>
-        </div>
+      {/* Row 1: name (truncates) + status badge pinned right — always on one line */}
+      <div className="flex items-center justify-between gap-3 mb-1.5">
+        <span className="font-semibold text-sm text-walnut-deep truncate min-w-0">
+          {order.customerName}
+        </span>
         <span
-          className={`flex-none text-[0.7rem] font-semibold px-2 py-1 rounded-sm border whitespace-nowrap ${
+          className={`flex-none text-[0.7rem] font-semibold px-2 py-0.5 rounded-sm border whitespace-nowrap ${
             STATUS_COLORS[order.status] || "bg-gray-50 text-gray-600 border-gray-200"
           }`}
         >
           {STATUS_LABELS[order.status] || order.status}
         </span>
       </div>
+
+      {/* Row 2: order code + type badge — always consistent */}
+      <div className="flex items-center gap-2 mb-1.5">
+        <span className="text-xs text-charcoal/40 font-mono">{order.orderCode}</span>
+        <span
+          className={`text-[0.68rem] font-semibold px-1.5 py-0.5 rounded-sm border ${
+            order.orderType === "custom"
+              ? "bg-brass/10 text-brass border-brass/30"
+              : "bg-sienna/10 text-sienna border-sienna/30"
+          }`}
+        >
+          {order.orderType === "custom" ? "Custom" : "Ready-made"}
+        </span>
+      </div>
+
+      {/* Row 3: description preview */}
+      <p className="text-xs text-charcoal/70 truncate mb-1">{preview}</p>
+
+      {/* Row 4: phone · date */}
+      <p className="text-xs text-charcoal/40">{order.customerPhone} · {date}</p>
     </button>
   );
 }

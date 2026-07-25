@@ -93,6 +93,7 @@ export default function AdminProductsPage() {
 
   return (
     <div>
+      {/* Page header — hidden on mobile when form is open (form has its own back link + title) */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-serif text-2xl text-walnut-deep">Products</h1>
@@ -114,7 +115,7 @@ export default function AdminProductsPage() {
         </p>
       )}
 
-      <div className={`grid gap-6 ${formMode ? "lg:grid-cols-[1fr_460px]" : "grid-cols-1"}`}>
+      <div className={`grid grid-cols-1 gap-6 ${formMode ? "lg:grid-cols-[1fr_460px]" : ""}`}>
         {/* Product list — hidden on mobile when form is open */}
         <div className={formMode ? "hidden lg:block" : ""}>
           {!loading && products.length === 0 && (

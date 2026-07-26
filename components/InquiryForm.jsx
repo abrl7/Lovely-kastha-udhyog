@@ -13,8 +13,8 @@ const FURNITURE_TYPES = [
   { value: "other",    label: "Other / Not Sure" },
 ];
 
-const CONTACT_PHONE = "+977-98-16630510"; // replace with real number
-const CONTACT_WHATSAPP = "9779816630510"; // replace with real number (digits only)
+const CONTACT_PHONE = "+977-984-6412350";
+const CONTACT_WHATSAPP = "9779846412350";
 
 const initialFormState = {
   name:          "",

@@ -1,6 +1,6 @@
 "use client";
 
-const WHATSAPP_NUMBER  = "9779816630510";
+const WHATSAPP_NUMBER  = "9779846412350";
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hi, I'd like to inquire about your furniture."
 );

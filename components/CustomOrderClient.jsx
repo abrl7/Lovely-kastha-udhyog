@@ -46,7 +46,7 @@ export default function CustomOrderClient({ products, initialReference = null })
               Workshop
             </span>
             <span className="text-[0.98rem]">
-              [Your dad&apos;s workshop address here]
+              Bhadrakali-13, Pokhara
             </span>
           </div>
           <div className="mb-[1.1rem]">
@@ -54,10 +54,27 @@ export default function CustomOrderClient({ products, initialReference = null })
               Phone
             </span>
             <a
-              href="tel:+977XXXXXXXXXX"
+              href="tel:+9779846412350"
               className="text-[0.98rem] hover:text-brass transition-colors"
             >
-              +977-XX-XXXXXXX
+              +977-984-6412350
+            </a>
+            <a
+              href="tel:+9779816635136"
+              className="block text-[0.98rem] hover:text-brass transition-colors mt-1"
+            >
+              +977-981-6635136
+            </a>
+          </div>
+          <div className="mb-[1.1rem]">
+            <span className="block text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-brass mb-[0.2rem]">
+              Email
+            </span>
+            <a
+              href="mailto:iamabiral007@gmail.com"
+              className="text-[0.98rem] hover:text-brass transition-colors"
+            >
+              iamabiral007@gmail.com
             </a>
           </div>
           <div className="mb-[1.1rem]">

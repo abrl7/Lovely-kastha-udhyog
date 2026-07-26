@@ -51,7 +51,7 @@ export default function CraftsmanPortrait() {
         {/* Name & role */}
         <div className={`fade-up delay-300 ${inView ? "in-view" : ""}`}>
           <p className="font-serif text-[1.4rem] text-cream-soft font-medium">
-            Arpan Shrestha
+            Madhu Kumar Shrestha
           </p>
           <p className="text-[0.78rem] font-semibold tracking-[0.14em] uppercase text-brass mt-1">
             Master Craftsman · Lovely Kastha Udhog

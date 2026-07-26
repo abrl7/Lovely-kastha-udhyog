@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -178,7 +179,8 @@ function ProductTile({ product, onView, onOrder }) {
 }
 
 export default function CatalogClient({ products }) {
-  const [activeCategory, setActiveCategory]           = useState("");
+  const searchParams = useSearchParams();
+  const [activeCategory, setActiveCategory]           = useState(searchParams.get("category") || "");
   const [priceRange, setPriceRange]                   = useState("");
   const [sort, setSort]                               = useState("default");
   const [detailProduct, setDetailProduct]             = useState(null);

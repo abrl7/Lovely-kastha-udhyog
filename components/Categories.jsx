@@ -1,30 +1,36 @@
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "./FadeIn";
 
 const categories = [
   {
     num: "01",
     name: "Living Room",
+    href: "/catalog?category=living_room",
     img: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=600&q=80",
   },
   {
     num: "02",
     name: "Bedroom",
+    href: "/catalog?category=bedroom",
     img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80",
   },
   {
     num: "03",
     name: "Dining",
+    href: "/catalog?category=dining",
     img: "https://images.unsplash.com/photo-1617104551722-3b2d51366400?w=600&q=80",
   },
   {
     num: "04",
     name: "Office",
+    href: "/catalog?category=office",
     img: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&q=80",
   },
   {
     num: "05",
     name: "Custom Orders",
+    href: "/custom",
     img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80",
   },
 ];
@@ -42,8 +48,9 @@ export default function Categories() {
       </FadeIn>
       <div className="cat-scroll flex gap-[1.4rem] overflow-x-auto pb-[0.6rem]">
         {categories.map((cat) => (
-          <div
+          <Link
             key={cat.num}
+            href={cat.href}
             className="cat-card group relative flex-none w-[280px] h-[360px] overflow-hidden rounded-sm"
           >
             <Image
@@ -62,8 +69,11 @@ export default function Categories() {
               <h3 className="font-serif font-medium text-[1.3rem]">
                 {cat.name}
               </h3>
+              <span className="block text-[0.75rem] text-cream-soft/60 mt-[0.3rem] translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                Browse →
+              </span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

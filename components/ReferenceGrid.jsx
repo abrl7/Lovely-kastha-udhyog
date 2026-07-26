@@ -32,7 +32,7 @@ function ReferenceCard({ product, isSelected, onSelect }) {
 
   return (
     <div
-      className={`group rounded-sm overflow-hidden border transition-all duration-200 ${
+      className={`group rounded-sm overflow-hidden border transition-all duration-200 flex flex-col ${
         isSelected
           ? "border-sienna shadow-lg ring-2 ring-sienna/20"
           : "border-walnut/10 hover:shadow-sm"
@@ -106,41 +106,44 @@ function ReferenceCard({ product, isSelected, onSelect }) {
       </div>
 
       {/* Card body */}
-      <div className={`p-4 ${isSelected ? "bg-sienna/5" : "bg-white"}`}>
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <h3 className="font-serif font-medium text-walnut-deep text-[1rem] leading-tight">
-              {product.name}
-            </h3>
-            <p className="text-xs text-charcoal/50 mt-0.5">
-              {CATEGORY_LABELS[product.category] || product.category}
-              {product.woodType ? ` · ${product.woodType}` : ""}
-              {product.listingType === "ready_made" ? " · Ready-made" : ""}
-            </p>
+      <div className={`p-4 flex flex-col flex-1 ${isSelected ? "bg-sienna/5" : "bg-white"}`}>
+        {/* flex-1 content area grows to push button to bottom */}
+        <div className="flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h3 className="font-serif font-medium text-walnut-deep text-[1rem] leading-tight">
+                {product.name}
+              </h3>
+              <p className="text-xs text-charcoal/50 mt-0.5">
+                {CATEGORY_LABELS[product.category] || product.category}
+                {product.woodType ? ` · ${product.woodType}` : ""}
+                {product.listingType === "ready_made" ? " · Ready-made" : ""}
+              </p>
+            </div>
+            {product.priceMin && (
+              <span className="text-xs text-charcoal/50 whitespace-nowrap flex-none">
+                From Rs. {product.priceMin.toLocaleString()}
+              </span>
+            )}
           </div>
-          {product.priceMin && (
-            <span className="text-xs text-charcoal/50 whitespace-nowrap flex-none">
-              From Rs. {product.priceMin.toLocaleString()}
-            </span>
+          {product.description && (
+            <p className="text-sm text-charcoal/60 mt-2 line-clamp-2">
+              {product.description}
+            </p>
+          )}
+          {product.tags?.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-2">
+              {product.tags.slice(0, 4).map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[0.68rem] bg-cream text-charcoal/55 px-1.5 py-0.5 rounded-sm border border-walnut/10"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           )}
         </div>
-        {product.description && (
-          <p className="text-sm text-charcoal/60 mt-2 line-clamp-2">
-            {product.description}
-          </p>
-        )}
-        {product.tags?.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-2">
-            {product.tags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="text-[0.68rem] bg-cream text-charcoal/55 px-1.5 py-0.5 rounded-sm border border-walnut/10"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
         <button
           type="button"
           onClick={() => {

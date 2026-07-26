@@ -53,10 +53,10 @@ function ProductTile({ product, onView, onOrder }) {
 
   return (
     <div
-      className="group bg-white border border-walnut/10 rounded-sm overflow-hidden hover:shadow-md transition-shadow duration-300 cursor-pointer"
+      className="group bg-white border border-walnut/10 rounded-sm overflow-hidden hover:shadow-md transition-shadow duration-300 cursor-pointer flex flex-col"
       onClick={() => onView(product)}
     >
-      <div className="relative h-56 bg-cream overflow-hidden">
+      <div className="relative h-56 bg-cream overflow-hidden flex-none">
         {currentImage ? (
           <>
             {/* Blurred background — same image stretched + blurred to fill empty letterbox areas */}
@@ -124,31 +124,34 @@ function ProductTile({ product, onView, onOrder }) {
           </div>
         )}
       </div>
-      <div className="p-4">
-        <h3 className="font-serif font-medium text-walnut-deep text-[1.05rem] leading-tight mb-1">
-          {product.name}
-        </h3>
-        {product.woodType && (
-          <p className="text-xs text-charcoal/50 mb-2">{product.woodType}</p>
-        )}
-        {product.description && (
-          <p className="text-sm text-charcoal/70 mb-3 line-clamp-2">
-            {product.description}
-          </p>
-        )}
-        {product.tags?.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-3">
-            {product.tags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="text-[0.68rem] bg-cream text-charcoal/55 px-1.5 py-0.5 rounded-sm border border-walnut/10"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="flex items-center gap-2 justify-between">
+      <div className="p-4 flex flex-col flex-1">
+        {/* flex-1 content area grows to push buttons to bottom */}
+        <div className="flex-1">
+          <h3 className="font-serif font-medium text-walnut-deep text-[1.05rem] leading-tight mb-1">
+            {product.name}
+          </h3>
+          {product.woodType && (
+            <p className="text-xs text-charcoal/50 mb-2">{product.woodType}</p>
+          )}
+          {product.description && (
+            <p className="text-sm text-charcoal/70 mb-3 line-clamp-2">
+              {product.description}
+            </p>
+          )}
+          {product.tags?.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {product.tags.slice(0, 4).map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[0.68rem] bg-cream text-charcoal/55 px-1.5 py-0.5 rounded-sm border border-walnut/10"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="flex items-center gap-2 justify-between mt-3">
           {price && (
             <span className="text-sm font-semibold text-walnut">{price}</span>
           )}
